@@ -1,0 +1,15 @@
+{
+  "Host": "localhost",
+  "Port": 1883,
+  "Username": "",
+  "Password": "",
+  "TopicRoot": "starfield/paper01",
+  "GameProcess": "Starfield",
+  "NextKey": "X",
+  "LowerKey": "C",
+  "RaiseKey": "V",
+  "KeyHoldMs": 35,
+  "KeyGapMs": 65,
+  "ReactorPower": 29,
+  "Capacities": [12, 12, 8, 12, 7, 10]
+}

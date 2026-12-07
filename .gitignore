@@ -1,0 +1,12 @@
+**/build/
+**/bin/
+**/obj/
+**/frames/
+.vs/
+.vscode/
+Starfield/secrets.h
+pc/**/bridge.json
+*.user
+*.bin
+*.elf
+*.log

@@ -1,0 +1,25 @@
+name: Native checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native-and-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build simulator
+        run: |
+          cmake -S tools/simulator -B tools/simulator/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build tools/simulator/build --parallel 2
+      - name: Test model and sketch controls
+        run: ctest --test-dir tools/simulator/build --output-on-failure
+      - name: Build bridge
+        run: dotnet build pc/StarfieldBridge -c Release
+      - name: Test allocation and MQTT preview
+        run: |
+          dotnet pc/StarfieldBridge/bin/Release/net10.0/StarfieldBridge.dll --self-test
+          python3 tools/test_bridge.py
