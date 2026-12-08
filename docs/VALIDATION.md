@@ -15,7 +15,8 @@ Validation date: 2026-12-08.
 
 - Built with MSVC 19.44, C++17, Release configuration.
 - Tests passed: 20,000 deterministic model mutations, budget/capacity limits, invalid indices, hit regions, touch/button handling, demo, offline interaction and no idle redraws.
-- Five PNGs and a five-state GIF generated from the real sketch.
+- Five state PNGs, a typographic hero cover and a five-state GIF generated from the real sketch after the flight-deck visual redesign.
+- Proportional Font 2 / Font 4 glyphs match the data in M5GFX 0.3.1. The updated rail midpoint is exercised by the touch-control test.
 - Simulator frames do not establish hardware or game compatibility.
 
 ## Windows bridge

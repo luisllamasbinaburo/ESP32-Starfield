@@ -16,11 +16,11 @@ if (!(Test-Path -LiteralPath $executable)) { $executable = Join-Path $build 'sta
 if ($LASTEXITCODE) { throw 'Frame generation failed' }
 New-Item -ItemType Directory -Force $images | Out-Null
 $names = @('BALANCED', 'COMBAT', 'CRUISE', 'ESCAPE', 'CUSTOM')
-foreach ($name in $names) {
+foreach ($name in $names + @('HERO')) {
     magick (Join-Path $frames "$name.ppm") -strip (Join-Path $images "$($name.ToLower()).png")
     if ($LASTEXITCODE) { throw "PNG conversion failed: $name" }
 }
 $gifArgs = @('-delay', '160') + @($names | ForEach-Object { Join-Path $frames "$_.ppm" }) + @('-strip', '-loop', '0', (Join-Path $images 'demo.gif'))
 magick @gifArgs
 if ($LASTEXITCODE) { throw 'GIF conversion failed' }
-Write-Host "Generated demo.gif and five PNGs in $images"
+Write-Host "Generated demo.gif, hero.png and five state PNGs in $images"

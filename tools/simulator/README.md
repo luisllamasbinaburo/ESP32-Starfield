@@ -32,9 +32,9 @@ On Windows with ImageMagick installed:
 ./tools/simulator/make_images.ps1
 ```
 
-Output in `docs/images/`: `demo.gif`, `balanced.png`, `combat.png`, `cruise.png`, `escape.png` and `custom.png`. The GIF holds each state for 1.6 seconds for a compact preview; the device's default demo interval is 3.5 seconds.
+Output in `docs/images/`: `hero.png`, `demo.gif`, `balanced.png`, `combat.png`, `cruise.png`, `escape.png` and `custom.png`. The GIF holds each state for 1.6 seconds for a compact preview; the device's default demo interval is 3.5 seconds. The hero combines the first actual sketch frame with a typographic cover.
 
-The executable exports portable PPM frames before conversion. `fake/M5Unified.h` implements a clipped RGB565 canvas and Adafruit's classic bitmap font. The neutral bezel is a schematic frame, not a photograph or a dimensionally accurate case model. No M5Stack logo is used.
+The executable exports portable PPM frames before conversion. `fake/M5Unified.h` implements a clipped RGB565 canvas, line/circle primitives and the same Font 2 / Font 4 glyph data used by M5GFX on the device. See [font attribution](fake/FONTS.md). The neutral bezel is a schematic frame, not a photograph or a dimensionally accurate case model. No M5Stack logo is used.
 
 ## Checks
 

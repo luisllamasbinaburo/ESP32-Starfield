@@ -1,9 +1,9 @@
 # ESP32-Starfield
 
-An e-ink ship power console for Starfield, built with an ESP32 and M5Paper.
+Your ship's power controls, on a dedicated e-ink flight deck. Built with ESP32 and M5Paper.
 
 <p align="center">
-  <img src="docs/images/demo.gif" alt="Simulated M5Paper cycling between ship power profiles and a custom allocation" width="850">
+  <img src="docs/images/hero.png" alt="Starfield flight deck: a simulated e-ink panel with six power rails, reactor reserve and four profiles" width="100%">
 </p>
 
 <p align="center">
@@ -19,13 +19,19 @@ The images above come from the included simulator running the actual sketch. The
 
 ## Features
 
-- Six segmented power rails, per-system limits and a shared reactor budget.
+- Six segmented power rails with system icons, proportional typography, per-system limits and a shared reactor budget.
 - Four editable profiles, plus manual adjustments with an explicit send button.
 - Automatic demo cycle for an offline display or a short video.
 - Event-driven e-ink drawing, with a quality refresh every twelve redraws.
 - Wi-Fi and MQTT in a separate FreeRTOS task; disconnected networking does not block the panel loop.
 - .NET 10 Windows bridge with preview mode, focus checks, command deduplication and execution status.
 - A native simulator, reproducible images and tests for the real model and sketch controls.
+
+<p align="center">
+  <img src="docs/images/demo.gif" alt="The actual sketch cycling through Balanced, Combat, Cruise, Escape and a custom allocation in the host simulator" width="850">
+</p>
+
+<p align="center"><sub>Four profiles. Six systems. One reactor. Simulator capture, with a schematic device frame.</sub></p>
 
 ## How it works
 
@@ -189,6 +195,6 @@ docs/images/               Generated GIF and screenshots
 
 ## License
 
-[MIT](LICENSE). The original prototype's M5Stack notice is preserved. The simulator's Adafruit bitmap font has its own [BSD license](tools/simulator/fake/FONT-LICENSE.txt).
+[MIT](LICENSE). The original prototype's M5Stack notice is preserved. The simulator's font data retains its own [licenses and attribution](tools/simulator/fake/FONTS.md).
 
 Made by [Luis Llamas](https://www.luisllamas.es). For background on the device, see [M5Paper, a device based on ESP32 with a 4.7-inch e-ink display](https://www.luisllamas.es/en/m5paper-a-device-based-on-esp32-with-eink-display-4-7/).

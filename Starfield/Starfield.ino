@@ -105,7 +105,7 @@ void loop() {
             const int system = starfield::PanelView::systemAt(x, y);
             panelState.demo = false;
             if (profile >= 0) chooseProfile(profile);
-            else if (system >= 0 && powerModel.adjust(system, y < 247 ? 1 : -1)) {
+            else if (system >= 0 && powerModel.adjust(system, y < starfield::PanelView::RailMidY ? 1 : -1)) {
                 panelState.status = "CUSTOM / PRESS B";
                 dirty = true;
             } else dirty = true;

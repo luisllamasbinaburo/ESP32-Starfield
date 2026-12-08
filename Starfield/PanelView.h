@@ -17,9 +17,16 @@ public:
     void draw(const PowerModel& model, const PanelState& state);
     static int profileAt(int x, int y);
     static int systemAt(int x, int y);
+    static constexpr int RailMidY = 271;
 private:
+    enum class Type { Micro, Body, Heading, Display };
+    enum class Align { Left, Center, Right };
     M5Canvas& canvas_;
     void rect(int x, int y, int w, int h, uint16_t color, bool filled = true);
-    void text(const char* value, int x, int y, int size, bool inverse = false);
+    void line(int x0, int y0, int x1, int y1, uint16_t color);
+    void circle(int x, int y, int radius, uint16_t color);
+    void text(const char* value, int x, int y, Type type = Type::Body,
+              bool inverse = false, Align align = Align::Left);
+    void systemIcon(unsigned system, int x, int y);
 };
 }
