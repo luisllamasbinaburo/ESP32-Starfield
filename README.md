@@ -1,4 +1,4 @@
-# ESP32-Starfield
+# M5Paper-Starfield
 
 Your ship's power controls, on a dedicated e-ink flight deck. Built with ESP32 and M5Paper.
 
