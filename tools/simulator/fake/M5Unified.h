@@ -14,8 +14,9 @@ constexpr uint16_t TFT_WHITE = 0xffff;
 namespace m5gfx { enum epd_mode_t { epd_quality, epd_fast }; }
 namespace fonts {
 struct Font { int height; const uint8_t* widths; const uint8_t* const* glyphs; bool rle; };
-inline const Font Font2{16, widtbl_f16, chrtbl_f16, false};
-inline const Font Font4{26, widtbl_f32, chrtbl_f32, true};
+// Match the internal linkage of the glyph tables in each translation unit.
+static const Font Font2{16, widtbl_f16, chrtbl_f16, false};
+static const Font Font4{26, widtbl_f32, chrtbl_f32, true};
 }
 
 class SimSurface {
